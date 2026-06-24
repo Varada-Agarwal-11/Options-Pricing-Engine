@@ -20,8 +20,11 @@ class MonteCarlo(PricingModel):
                 sum += max(K-St, 0)
         sum /= N #expected payoff
         return sum
-    def price(self, S0, K, T, r, sigma, option_type="call"):
-        payoff = MonteCarlo.avg_exp(S0, K, T, r, sigma,10000, option_type)
-        price = np.exp(-r * T)*payoff
-        return price
+    # def price(self, S0, K, T, r, sigma, option_type="call"):
+    #     payoff = MonteCarlo.avg_exp(S0, K, T, r, sigma,10000, option_type)
+    #     price = np.exp(-r * T)*payoff
+    #     return price
+    def price(self, S0, K, T, r, sigma, option_type="call", N=10000):
+        payoff = MonteCarlo.avg_exp(S0, K, T, r, sigma, N, option_type)
+        return np.exp(-r*T) * payoff
         
