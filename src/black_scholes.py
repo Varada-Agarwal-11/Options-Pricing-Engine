@@ -24,6 +24,8 @@ class BlackScholesMerton(PricingModel):
         d2 = d1 - sigma*np.sqrt(T)
         return -1*S0*BlackScholesMerton.N(-1*d1) + K*np.exp(-1*r*T)*BlackScholesMerton.N(-1*d2)
     def price(self, S0, K, T, r, sigma, option_type="call"):
+        # print("price():", sigma, type(sigma))
+
         if option_type == "call":
             return BlackScholesMerton.call_price(S0, K, T, r, sigma)
         else:

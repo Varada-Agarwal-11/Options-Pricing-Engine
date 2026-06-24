@@ -1,5 +1,5 @@
 import numpy as np
-from PricingModel import PricingModel
+from src.PricingModel import PricingModel
 class MonteCarlo(PricingModel):
     def iter(St, dt, r, sigma, Z):
         return St * np.exp((r - 0.5*sigma*sigma)*dt + sigma*np.sqrt(dt)*Z)
